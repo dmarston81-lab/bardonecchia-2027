@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07111c" />
+  <meta property="og:title" content="Bardonecchia Ski Holiday 2027 — Savoia Mountain Resort" />
+  <meta property="og:description" content="7–10 Jan 2027 • Interactive guide to Bardonecchia ski resort, Savoia Mountain Resort (2,000m), zoomable piste map, 3-day ski plan &amp; checklist." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dmarston81-lab.github.io/bardonecchia-2027/" />
+  <meta property="og:image" content="https://dmarston81-lab.github.io/bardonecchia-2027/assets/resort-hero.jpg" />
+  <title>Bardonecchia Ski Holiday 2027 — Savoia Mountain Resort</title>
+  <script>document.documentElement.classList.add('js-deck');</script>
+  <style>
+    :root {
+      --navy-950: #07111c;
+      --navy-900: #0c1a2a;
+      --navy-800: #13273d;
+      --navy-700: #1d3856;
+      --ice-50: #f4f8fc;
+      --ice-100: #e5eff8;
+      --ice-200: #c6dcf0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --amber: #f0a84b;
+      --amber-light: #fcd38d;
+      --amber-glow: rgba(240, 168, 75, 0.22);
+      --sky: #38bdf8;
+      --piste-blue: #2563eb;
+      --piste-red: #dc2626;
+      --piste-black: #0f172a;
+      --emerald: #10b981;
+      --glass-bg: rgba(12, 26, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --card-bg: rgba(19, 39, 61, 0.78);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.48);
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+      --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--navy-950);
+      color: var(--ice-50);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+    .js-deck, .js-deck body {
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Ambient snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.55;
+      transition: opacity 0.4s ease;
+    }
+    #snow-canvas.hidden { opacity: 0; }
+
+    /* Top Chrome Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: 58px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 24px 6px;
+      background: linear-gradient(180deg, rgba(7, 17, 28, 0.94) 0%, rgba(7, 17, 28, 0.55) 78%, transparent 100%);
+      z-index: 50;
+      gap: 16px;
+    }
+    .js-deck .top-bar { display: flex; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+      color: var(--ice-50);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      display: grid;
+      place-items: center;
+      color: var(--navy-950);
+      font-weight: 900;
+      box-shadow: 0 4px 14px var(--amber-glow);
+    }
+    .brand span.sub {
+      color: var(--slate-300);
+      font-weight: 400;
+      font-size: 0.82rem;
+      display: inline;
+    }
+
+    .chapter-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 62vw;
+      padding: 4px;
+      background: rgba(12, 26, 42, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+    .chapter-pills::-webkit-scrollbar { display: none; }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .pill-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .pill-btn.active {
+      background: var(--amber);
+      color: var(--navy-950);
+      box-shadow: 0 2px 12px var(--amber-glow);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(12, 26, 42, 0.72);
+      color: var(--ice-100);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .icon-btn.active {
+      border-color: var(--amber);
+      color: var(--amber-light);
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--sky), var(--amber));
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slides Viewport */
+    .deck {
+      position: relative;
+      width: 100%;
+    }
+    .js-deck .deck {
+      height: 100%;
+    }
+
+    /* Non-JS fallback (e.g., iPhone WhatsApp Quick Look): render all slides as a scrollable brochure */
+    .slide {
+      position: relative;
+      padding: 48px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 18% 12%, #132c47 0%, #091522 58%, #060e18 100%);
+    }
+    html:not(.js-deck) .sector-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    html:not(.js-deck) .map-viewport { height: auto; overflow: visible; }
+    html:not(.js-deck) .map-stage { position: relative; }
+    html:not(.js-deck) .map-stage img { width: 100%; }
+    html:not(.js-deck) .map-toolbar, html:not(.js-deck) .map-hint { display: none; }
+
+    /* Interactive JS slide deck mode */
+    .js-deck .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.992);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.45s;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border-bottom: none;
+      padding: calc(env(safe-area-inset-top, 0px) + 74px) 40px calc(env(safe-area-inset-bottom, 0px) + 84px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .js-deck .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-light);
+      margin-bottom: 10px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 2px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+      line-height: 1.04;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 14px;
+    }
+    h2.slide-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+      line-height: 1.14;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .slide-lead {
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      color: var(--ice-200);
+      max-width: 760px;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    /* Common cards & layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .grid-split-rev {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .card-tight {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-amber { background: rgba(240, 168, 75, 0.18); color: var(--amber-light); border: 1px solid rgba(240, 168, 75, 0.35); }
+    .badge-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.32); }
+    .badge-red { background: rgba(220, 38, 38, 0.2); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.38); }
+    .badge-blue { background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(37, 99, 235, 0.42); }
+    .badge-dark { background: rgba(15, 23, 42, 0.8); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--amber), #e08e26);
+      color: var(--navy-950);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(240, 168, 75, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(240, 168, 75, 0.48);
+    }
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(12, 26, 42, 0.55);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Slide 1: Cover Hero */
+    .slide-hero {
+      padding: 74px 40px 80px;
+      background: #07111c;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/resort-hero.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      filter: brightness(0.68) saturate(1.12);
+      transform: scale(1.03);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(6, 15, 26, 0.92) 0%, rgba(9, 22, 38, 0.72) 52%, rgba(9, 22, 38, 0.32) 100%),
+                  linear-gradient(0deg, rgba(6, 15, 26, 0.88) 0%, transparent 45%);
+      z-index: 1;
+    }
+    .hero-content {
+      max-width: 740px;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 26px;
+    }
+    .countdown-box {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(66px, 1fr));
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 20, 34, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      margin-bottom: 26px;
+    }
+    .cd-unit { text-align: center; }
+    .cd-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber-light);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate-300);
+      margin-top: 3px;
+    }
+
+    /* Slide 2: Boarding Passes & Transfer */
+    .boarding-pass {
+      background: linear-gradient(135deg, rgba(20, 44, 72, 0.92), rgba(11, 25, 42, 0.94));
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .boarding-pass::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #073590, #f1c933);
+    }
+    .bp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--slate-300);
+    }
+    .bp-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .bp-code {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #fff;
+    }
+    .bp-time {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      margin-top: 4px;
+    }
+    .bp-city {
+      font-size: 0.78rem;
+      color: var(--slate-300);
+    }
+    .bp-line {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .bp-track {
+      width: 100%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--sky) 0, var(--sky) 6px, transparent 6px, transparent 11px);
+      position: relative;
+    }
+    .bp-flight-no {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.08em;
+    }
+    .alert-box {
+      background: linear-gradient(135deg, rgba(240, 168, 75, 0.16), rgba(217, 119, 6, 0.08));
+      border: 1px solid rgba(240, 168, 75, 0.42);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+    .alert-box h4 {
+      color: var(--amber-light);
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert-box p {
+      font-size: 0.85rem;
+      color: var(--ice-100);
+      line-height: 1.5;
+    }
+
+    /* Slide 3: Resort Stats & Piste Bar */
+    .stat-card {
+      background: rgba(19, 39, 61, 0.78);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+    }
+    .stat-val {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      line-height: 1.05;
+    }
+    .stat-lbl {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 6px;
+    }
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--slate-300);
+      margin-top: 2px;
+    }
+
+    .piste-bar-wrap {
+      margin-top: 16px;
+    }
+    .piste-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 10px 0 12px;
+    }
+    .piste-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .piste-seg:hover { filter: brightness(1.2); }
+    .piste-seg.blue { width: 42%; background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .piste-seg.red { width: 44%; background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .piste-seg.black { width: 14%; background: linear-gradient(90deg, #1e293b, #334155); }
+
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-xl);
+      background: #0a1726;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 14px 18px;
+      background: linear-gradient(0deg, rgba(5, 12, 21, 0.92) 0%, rgba(5, 12, 21, 0.55) 65%, transparent 100%);
+      font-size: 0.82rem;
+      color: var(--ice-100);
+    }
+
+    /* Slide 4: Interactive Ski Map */
+    .map-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+    .map-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .map-chip {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 22, 36, 0.78);
+      color: var(--ice-100);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .map-chip:hover { background: rgba(255, 255, 255, 0.14); }
+    .map-chip.active {
+      background: var(--amber);
+      color: var(--navy-950);
+      border-color: var(--amber);
+    }
+
+    .map-viewport {
+      position: relative;
+      width: 100%;
+      height: min(62vh, 540px);
+      background: #081320;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      box-shadow: var(--shadow-xl);
+      touch-action: none;
+    }
+    .map-viewport:active { cursor: grabbing; }
+
+    .map-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    .map-stage img {
+      display: block;
+      width: 1200px;
+      height: auto;
+      pointer-events: none;
+    }
+
+    /* Map Hotspot Pins */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 2px solid #fff;
+      background: var(--navy-900);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .map-pin:hover, .map-pin.selected {
+      transform: translate(-50%, -50%) scale(1.14);
+      z-index: 15;
+    }
+    .map-pin.hotel-pin {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #07111c;
+      border-color: #fffbeb;
+      animation: pulsePin 2.2s infinite;
+    }
+    @keyframes pulsePin {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7), 0 4px 14px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 0 11px rgba(245, 158, 11, 0), 0 4px 14px rgba(0,0,0,0.5); }
+    }
+    .pins-hidden .map-pin { display: none; }
+
+    .map-popover {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      max-width: 390px;
+      background: rgba(7, 17, 28, 0.92);
+      border: 1px solid rgba(240, 168, 75, 0.45);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(14px);
+      z-index: 20;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+    .map-popover h4 {
+      font-size: 0.95rem;
+      color: var(--amber-light);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .map-popover p {
+      font-size: 0.82rem;
+      color: var(--ice-100);
+      line-height: 1.45;
+    }
+    .map-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(7, 17, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      color: var(--ice-200);
+      z-index: 18;
+      pointer-events: none;
+    }
+
+    /* Slide 5: Sector Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(19, 39, 61, 0.72);
+      color: var(--ice-200);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .tab-btn.active {
+      background: var(--amber);
+      color: var(--navy-950);
+      border-color: var(--amber);
+      box-shadow: 0 4px 16px var(--amber-glow);
+    }
+    .sector-panel { display: none; }
+    .sector-panel.active { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: stretch; }
+
+    .run-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .run-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(7, 17, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.blue { background: #3b82f6; }
+    .dot.red { background: #ef4444; }
+    .dot.black { background: #0f172a; border: 1.5px solid #cbd5e1; }
+
+    /* Slide 6: Hotel Gallery */
+    .gallery-main {
+      position: relative;
+      height: 360px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      cursor: zoom-in;
+      background: #081320;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .gallery-main:hover img { transform: scale(1.03); }
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .thumb {
+      height: 76px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .thumb:hover { opacity: 0.95; }
+    .thumb.active {
+      border-color: var(--amber);
+      opacity: 1;
+      box-shadow: 0 0 0 3px var(--amber-glow);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-lbl {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(7, 17, 28, 0.78);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .amenity {
+      background: rgba(7, 17, 28, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+    .amenity strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--amber-light);
+      margin-bottom: 3px;
+    }
+    .amenity span {
+      font-size: 0.77rem;
+      color: var(--ice-200);
+      line-height: 1.38;
+    }
+
+    /* Slide 7: Food & Fun Cards */
+    .media-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .media-card-img {
+      height: 195px;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .media-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .media-card:hover .media-card-img img { transform: scale(1.05); }
+    .media-card-body {
+      padding: 16px 18px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .media-card-body h3 {
+      font-size: 1.06rem;
+      color: #fff;
+    }
+    .media-card-body p {
+      font-size: 0.84rem;
+      color: var(--ice-200);
+      line-height: 1.5;
+    }
+    .mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .mini-list li {
+      font-size: 0.82rem;
+      color: var(--ice-100);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.42;
+    }
+    .mini-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+    }
+
+    /* Slide 8: Itinerary Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .slot-card {
+      background: rgba(7, 17, 28, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .slot-time {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      margin-bottom: 6px;
+    }
+    .slot-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .slot-desc {
+      font-size: 0.83rem;
+      color: var(--ice-200);
+      line-height: 1.5;
+    }
+
+    /* Slide 9: Pass Calculator */
+    .calc-group {
+      margin-bottom: 14px;
+    }
+    .calc-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-300);
+      margin-bottom: 8px;
+    }
+    .seg-control {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .seg-btn {
+      flex: 1;
+      min-width: 96px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(7, 17, 28, 0.65);
+      color: var(--ice-200);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .seg-btn.active {
+      background: var(--amber);
+      color: var(--navy-950);
+      border-color: var(--amber);
+      font-weight: 800;
+    }
+    .calc-total-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(240, 168, 75, 0.16));
+      border: 1px solid rgba(240, 168, 75, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .calc-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide 10: Packing Checklist */
+    .check-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .check-bar {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .check-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      transition: width 0.3s ease;
+    }
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 17, 28, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 0.84rem;
+      color: var(--ice-100);
+    }
+    .check-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .check-item.done {
+      opacity: 0.62;
+      text-decoration: line-through;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    /* Bottom Navigation Controls */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: 62px;
+      padding: 8px 20px calc(env(safe-area-inset-bottom, 0px) + 10px);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(0deg, rgba(7, 17, 28, 0.96) 0%, rgba(7, 17, 28, 0.72) 78%, transparent 100%);
+      z-index: 50;
+      pointer-events: none;
+    }
+    .js-deck .bottom-nav { display: flex; }
+    .bottom-nav > * { pointer-events: auto; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(12, 26, 42, 0.84);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--amber);
+      color: var(--navy-950);
+      border-color: var(--amber);
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-300);
+      background: rgba(12, 26, 42, 0.78);
+      border: 1px solid var(--glass-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide Overview Modal & Image Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 10, 18, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .overview-box {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--navy-900);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .overview-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(19, 39, 61, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .overview-card:hover, .overview-card.current {
+      border-color: var(--amber);
+      background: rgba(240, 168, 75, 0.14);
+      transform: translateY(-2px);
+    }
+    .overview-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--amber-light);
+      margin-bottom: 4px;
+    }
+    .overview-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ice-100);
+    }
+    .close-modal-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: var(--navy-900);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .js-deck .slide {
+        padding: calc(env(safe-area-inset-top, 0px) + 66px) 18px calc(env(safe-area-inset-bottom, 0px) + 86px);
+        justify-content: flex-start;
+      }
+      .grid-2, .grid-3, .grid-4, .grid-split, .grid-split-rev, .sector-panel.active, .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-pills { display: none; }
+      .brand span.sub { display: none; }
+      .gallery-main { height: 245px; }
+      .map-viewport { height: 50dvh; min-height: 320px; }
+    }
+    @media (max-width: 520px) {
+      .top-bar { padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 6px; }
+      .top-actions .icon-btn:last-child { display: none; } /* Hide fullscreen btn on iOS Safari */
+      .brand { font-size: 0.84rem; }
+      h1.hero-title { font-size: 2.15rem; }
+      h2.slide-title { font-size: 1.55rem; }
+      .countdown-box { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; padding: 12px; width: 100%; }
+      .cd-num { font-size: 1.4rem; }
+      .card { padding: 16px; }
+      .amenity-grid { grid-template-columns: 1fr; }
+      .gallery-thumbs { gap: 6px; }
+      .thumb { height: 62px; }
+      .map-popover { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 11px 13px; }
+      .map-hint { font-size: 0.68rem; top: 8px; right: 8px; }
+      .nav-btn { padding: 10px 14px; font-size: 0.82rem; }
+      .slide-counter { font-size: 0.74rem; padding: 6px 10px; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .calc-total-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand" onclick="goToSlide(0)" title="Back to Cover">
+      <div class="brand-icon">▲</div>
+      <div>BARDONECCHIA <span class="sub">• Jan 2027</span></div>
+    </div>
+
+    <nav class="chapter-pills" id="chapterPills" aria-label="Presentation sections"></nav>
+
+    <div class="top-actions">
+      <button class="icon-btn active" id="snowToggle" onclick="toggleSnow()" title="Toggle falling snow">❄ Snow</button>
+      <button class="icon-btn" onclick="openOverview()" title="Slide Overview (G)">☰ Slides</button>
+      <button class="icon-btn" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶ Full</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide slide-hero active" data-title="Welcome">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="slide-inner">
+        <div class="hero-content">
+          <div class="eyebrow">Father &amp; Daughter Alpine Adventure</div>
+          <h1 class="hero-title">Bardonecchia &amp;<br>Savoia Mountain Resort</h1>
+          <p class="slide-lead" style="color: #e6f0fa;">
+            Three full days of Italian Alpine sunshine, ski-in/ski-out mornings at 2,000&nbsp;metres on Monte Jafferau, wood-fired Piedmontese mountain dining, and the thrilling Campo Smith Alpine Coaster.
+          </p>
+
+          <div class="hero-meta-row">
+            <span class="badge badge-amber">📅 7 – 10 January 2027</span>
+            <span class="badge badge-sky">✈ Stansted (STN) → Turin (TRN)</span>
+            <span class="badge badge-emerald">🏔 100 km of Pistes • Up to 2,800m</span>
+            <span class="badge badge-dark">🏨 Savoia Mountain Resort 4★S</span>
+          </div>
+
+          <div class="countdown-box" aria-label="Countdown to departure">
+            <div class="cd-unit"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">Hours</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">Mins</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">Secs</div></div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <button class="cta-btn" onclick="nextSlide()">Start the Holiday Tour →</button>
+            <button class="ghost-btn" onclick="goToSlide(3)">🗺 Jump Straight to Ski Map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: FLIGHTS & TRANSFER ==================== -->
+    <section class="slide" data-title="Flights & Travel">
+      <div class="slide-inner">
+        <div class="eyebrow">Travel &amp; Logistics • Ryanair Return Flights</div>
+        <h2 class="slide-title">Flights &amp; Reaching Savoia Resort</h2>
+        <p class="slide-lead">Your Ryanair flights into Turin give you a brilliant 3-full-day ski window (Friday, Saturday &amp; Sunday) — with one important arrival-night detail to plan ahead for.</p>
+
+        <div class="grid-split">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- Outbound -->
+            <div class="boarding-pass">
+              <div class="bp-header">
+                <span><strong>OUTBOUND</strong> • Thu 7 Jan 2027</span>
+                <span class="badge badge-amber">Booking Confirmed</span>
+              </div>
+              <div class="bp-route">
+                <div>
+                  <div class="bp-code">STN</div>
+                  <div class="bp-time">19:00</div>
+                  <div class="bp-city">London Stansted</div>
+                </div>
+                <div class="bp-line">
+                  <div class="bp-flight-no">✈ RYANAIR FR464</div>
+                  <div class="bp-track"></div>
+                  <div class="bp-city">~2h flight (+1h CET)</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="bp-code">TRN</div>
+                  <div class="bp-time">22:00</div>
+                  <div class="bp-city">Turin Caselle</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge badge-sky">🧳 Priority &amp; 2 Cabin Bags</span>
+                <span class="badge badge-dark">📱 Digital Boarding Pass</span>
+                <span class="badge badge-dark">🛂 EU Entry/Exit System (EES)</span>
+              </div>
+            </div>
+
+            <!-- Return -->
+            <div class="boarding-pass">
+              <div class="bp-header">
+                <span><strong>RETURN</strong> • Sun 10 Jan 2027</span>
+                <span class="badge badge-emerald">Full Sunday Skiing!</span>
+              </div>
+              <div class="bp-route">
+                <div>
+                  <div class="bp-code">TRN</div>
+                  <div class="bp-time">22:00</div>
+                  <div class="bp-city">Turin Caselle</div>
+                </div>
+                <div class="bp-line">
+                  <div class="bp-flight-no">✈ RYANAIR FR465</div>
+                  <div class="bp-track"></div>
+                  <div class="bp-city">~2h flight (-1h GMT)</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="bp-code">STN</div>
+                  <div class="bp-time">23:00</div>
+                  <div class="bp-city">London Stansted</div>
+                </div>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--ice-200);">
+                Check out by 11:00 AM, store bags at reception, ski until ~16:30, then leave Bardonecchia by ~18:00 for Turin Airport.
+              </div>
+            </div>
+
+            <!-- Crucial Mountain Arrival Alert -->
+            <div class="alert-box">
+              <h4>⚠ Key Planning Note: Late Arrival &amp; Mountain Road to Savoia</h4>
+              <p>
+                Savoia Mountain Resort sits up on the Jafferau slopes at <strong>2,000m (Località Fregiusia)</strong>, ~7 km above Bardonecchia town. Because the Jafferau Gondola runs <strong>08:40 – 16:30</strong>, it will be closed when you land at 22:00. Arrange either a <strong>private winter-equipped transfer</strong> or a <strong>hire car with mandatory winter tyres/snow chains</strong> (~1h 15m via A32 motorway to Bardonecchia + ~20–25 min winding mountain road), and <strong>notify Savoia Resort in advance</strong> of your ~23:45 check-in!
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="photo-frame" style="height: 270px; background: #fff; cursor: zoom-in;" onclick="openLightbox('./assets/map-official.jpg', 'Turin to Bardonecchia via the A32 Susa Valley Motorway (~100 km / 1h 15m)')">
+              <img src="./assets/map-official.jpg" alt="Regional map from Turin to Bardonecchia" style="object-fit: contain; padding: 8px;" />
+              <div class="photo-caption">A32 Motorway: Turin (TRN) → Oulx → Bardonecchia (~100 km)</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="card card-tight" style="background: rgba(7, 17, 28, 0.6);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="color: var(--amber-light); font-size: 0.88rem;">🚗 Private Transfer / Winter Hire Car</strong>
+                  <span class="badge badge-emerald">Recommended</span>
+                </div>
+                <p style="font-size: 0.81rem; color: var(--ice-200); margin-top: 5px; line-height: 1.45;">
+                  <strong>1h 15m</strong> to Bardonecchia + <strong>20–25 min</strong> up the Fregiusia road. Direct door-to-door even at midnight — essential for a 22:00 flight arrival.
+                </p>
+              </div>
+              <div class="card card-tight" style="background: rgba(7, 17, 28, 0.6);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <strong style="color: var(--sky); font-size: 0.88rem;">🚆 Train (Daytime Reference)</strong>
+                  <span class="badge badge-dark">2h – 2h 30m</span>
+                </div>
+                <p style="font-size: 0.81rem; color: var(--ice-200); margin-top: 5px; line-height: 1.45;">
+                  Great for daytime trips via Torino Porta Nuova (SFM3 regional train), but last evening trains won't connect well with a 22:00 arrival + mountain ascent.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: RESORT OVERVIEW ==================== -->
+    <section class="slide" data-title="The Resort">
+      <div class="slide-inner">
+        <div class="eyebrow">Piedmont, Italian Alps • 2006 Winter Olympics Venue</div>
+        <h2 class="slide-title">Welcome to Bardonecchia</h2>
+        <p class="slide-lead">One of Italy's original Alpine ski towns — sunny, friendly, unpretentious, and surrounded by towering 3,000m peaks right on the French border.</p>
+
+        <div class="grid-4" style="margin-bottom: 18px;">
+          <div class="stat-card">
+            <div class="stat-val">100 km</div>
+            <div class="stat-lbl">Prepared Pistes</div>
+            <div class="stat-sub">Across 3 distinct ski sectors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">2,800 m</div>
+            <div class="stat-lbl">Summit Altitude</div>
+            <div class="stat-sub">1,312m base • 1,488m vertical</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">23 Lifts</div>
+            <div class="stat-lbl">Gondola &amp; Chairs</div>
+            <div class="stat-sub">Quiet weekdays, modern quads</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">2006</div>
+            <div class="stat-lbl">Olympic Pedigree</div>
+            <div class="stat-sub">Turin Olympic snowboarding venue</div>
+          </div>
+        </div>
+
+        <div class="grid-split">
+          <div class="photo-frame" style="height: 335px; cursor: zoom-in;" onclick="openLightbox('./assets/resort-winter-slopes.jpg', 'Snowy Bardonecchia village with tree-lined Colomion & Campo Smith pistes rising behind')">
+            <img src="./assets/resort-winter-slopes.jpg" alt="Bardonecchia snowy village and ski slopes" />
+            <div class="photo-caption"><strong>Bardonecchia (1,312m)</strong> — Authentic Piedmontese mountain town framed by larch-lined pistes</div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <h3 style="font-size: 1.05rem; margin-bottom: 6px; color: #fff;">Piste Difficulty Breakdown</h3>
+              <p style="font-size: 0.82rem; color: var(--slate-300);">Click a colour below to see where the best runs for each ability are located.</p>
+
+              <div class="piste-bar-wrap">
+                <div class="piste-bar">
+                  <div class="piste-seg blue" onclick="showPisteTip('blue')" title="Blue Runs ~42%"></div>
+                  <div class="piste-seg red" onclick="showPisteTip('red')" title="Red Runs ~44%"></div>
+                  <div class="piste-seg black" onclick="showPisteTip('black')" title="Black Runs ~14%"></div>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button class="map-chip active" id="pisteBtn-blue" onclick="showPisteTip('blue')"><span class="dot blue"></span> Blue (Easy) ~42%</button>
+                  <button class="map-chip" id="pisteBtn-red" onclick="showPisteTip('red')"><span class="dot red"></span> Red (Int.) ~44%</button>
+                  <button class="map-chip" id="pisteBtn-black" onclick="showPisteTip('black')"><span class="dot black"></span> Black (Adv.) ~14%</button>
+                </div>
+              </div>
+
+              <div id="pisteTipBox" style="margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(7, 17, 28, 0.62); border: 1px solid rgba(59, 130, 246, 0.35); font-size: 0.84rem; color: var(--ice-100); line-height: 1.5;">
+                <strong>Blue Runs (Easy / Confidence Builders):</strong> Gentle nursery slopes at Campo Smith and Fregiusia (right outside Hotel Savoia!), plus gorgeous long tree-lined cruisers like <em>Chapelle</em>, <em>Seba</em>, and <em>Selletta</em>.
+              </div>
+            </div>
+
+            <ul class="mini-list">
+              <li><strong>Sunny Southern Alps climate</strong> — lots of bluebird days paired with reliable snowmaking across lower pistes.</li>
+              <li><strong>Real Italian town feel</strong> — walk along pedestrian Via Medail for espresso, bakeries, gelato, and family trattorias.</li>
+              <li><strong>Two-mountain variety</strong> — high-altitude open bowls at Jafferau + sheltered pine-forest runs at Colomion/Melezet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: INTERACTIVE SKI MAP ==================== -->
+    <section class="slide" data-title="Ski Map">
+      <div class="slide-inner">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <div class="eyebrow">Official Colomion S.p.A. Piste Map</div>
+            <h2 class="slide-title" style="margin-bottom: 0;">Interactive Bardonecchia Ski Map</h2>
+          </div>
+          <div style="font-size: 0.82rem; color: var(--ice-200);">
+            Drag to pan • Scroll or use buttons to zoom • Click pins to explore sectors
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <div class="map-toolbar">
+            <div class="map-btn-group">
+              <button class="map-chip active" id="zoomPreset-all" onclick="focusMap('all')">🏔 Full Resort</button>
+              <button class="map-chip" id="zoomPreset-jafferau" onclick="focusMap('jafferau')">🏨 Jafferau &amp; Savoia Hotel</button>
+              <button class="map-chip" id="zoomPreset-campo" onclick="focusMap('campo')">🎿 Campo Smith &amp; Colomion</button>
+              <button class="map-chip" id="zoomPreset-melezet" onclick="focusMap('melezet')">🏂 Melezet &amp; Chesal</button>
+            </div>
+            <div class="map-btn-group">
+              <button class="map-chip" id="togglePinsBtn" onclick="toggleMapPins()">📍 Hide Pins</button>
+              <button class="map-chip" onclick="zoomMap(1.25)">＋ Zoom In</button>
+              <button class="map-chip" onclick="zoomMap(0.8)">－ Zoom Out</button>
+              <button class="map-chip" onclick="focusMap('all')">↺ Reset</button>
+              <button class="map-chip" onclick="openLightbox('./assets/map-mypass.png', 'Official High-Resolution Bardonecchia Ski Piste Map')">⛶ Fullscreen Map</button>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-hint" id="mapZoomReadout">Zoom: 100% • Drag to pan</div>
+            <div class="map-stage" id="mapStage">
+              <img src="./assets/map-mypass.png" alt="Official Bardonecchia Ski Piste Map" id="skiMapImg" draggable="false" />
+
+              <!-- Interactive Hotspot Pins (positioned as % of map image) -->
+              <button class="map-pin hotel-pin selected" style="left: 20.5%; top: 44.5%;" onclick="selectPin('savoia', event)">
+                🏨 Savoia Hotel (2,000m)
+              </button>
+              <button class="map-pin" style="left: 20%; top: 15.5%;" onclick="selectPin('jafferauTop', event)">
+                ⛰ Jafferau 2,807m
+              </button>
+              <button class="map-pin" style="left: 24.5%; top: 73%;" onclick="selectPin('gondolaBase', event)">
+                🚡 Jafferau Gondola Base
+              </button>
+              <button class="map-pin" style="left: 34.5%; top: 88.5%;" onclick="selectPin('campoSmith', event)">
+                🎢 Campo Smith &amp; Coaster
+              </button>
+              <button class="map-pin" style="left: 41.5%; top: 69%;" onclick="selectPin('pianDelSole', event)">
+                🍽 Pian del Sole 1,560m
+              </button>
+              <button class="map-pin" style="left: 60.5%; top: 37.5%;" onclick="selectPin('colomion', event)">
+                🎿 Colomion 2,100m
+              </button>
+              <button class="map-pin" style="left: 73.5%; top: 58.5%;" onclick="selectPin('chesal', event)">
+                ⛷ Chesal 1,800m
+              </button>
+              <button class="map-pin" style="left: 55.5%; top: 92%;" onclick="selectPin('melezet', event)">
+                🏂 Melezet Olympic Park
+              </button>
+            </div>
+
+            <div class="map-popover" id="mapPopover">
+              <h4 id="popTitle">🏨 Savoia Mountain Resort — Bardonecchia 2000 <span class="badge badge-amber">Your Hotel</span></h4>
+              <p id="popBody">Located right at Fregiusia (Bardonecchia 2000) beside the Jafferau gondola top station and Plateau chairlift! Step straight out of the ski room onto the snow, with beginner carpets nearby and soaring red cruisers up to 2,800m.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: THREE SKI SECTORS ==================== -->
+    <section class="slide" data-title="Ski Sectors">
+      <div class="slide-inner">
+        <div class="eyebrow">Explore the Mountain</div>
+        <h2 class="slide-title">Three Distinct Ski Areas, One Pass</h2>
+        <p class="slide-lead">Your full-area Bardonecchia ski pass unlocks both mountains. Step straight onto Jafferau from your hotel, or ride the gondola down + free ski bus to explore Campo Smith, Colomion &amp; Melezet.</p>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" id="secTab-jafferau" onclick="switchSector('jafferau')">1. Jafferau (Your Backyard • 2,800m)</button>
+          <button class="tab-btn" id="secTab-colomion" onclick="switchSector('colomion')">2. Campo Smith &amp; Colomion</button>
+          <button class="tab-btn" id="secTab-melezet" onclick="switchSector('melezet')">3. Les Arnauds &amp; Melezet (Olympic)</button>
+        </div>
+
+        <!-- Sector 1: Jafferau -->
+        <div class="sector-panel active" id="secPanel-jafferau">
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <span class="badge badge-amber">🏨 Ski-In / Ski-Out from Savoia</span>
+                <span class="badge badge-sky">1,900m – 2,800m</span>
+              </div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Monte Jafferau — High-Altitude Sunshine</h3>
+              <p style="font-size: 0.88rem; color: var(--ice-200); line-height: 1.55;">
+                Sitting high above the valley opposite town, Jafferau is Bardonecchia's highest and sunniest sector with sweeping, wide-open alpine bowls above the treeline and breathtaking views across the Cottian Alps. Your hotel sits right at the <strong>Fregiusia (Bardonecchia 2000)</strong> mid-station!
+              </p>
+
+              <div style="margin-top: 14px;">
+                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-light);">Signature Runs on Jafferau</strong>
+                <div class="run-list">
+                  <span class="run-tag"><span class="dot blue"></span> Fregiusia Nursery &amp; Plateau</span>
+                  <span class="run-tag"><span class="dot red"></span> Ripert (1.9 km classic!)</span>
+                  <span class="run-tag"><span class="dot red"></span> Gran Pista</span>
+                  <span class="run-tag"><span class="dot red"></span> Panoramica &amp; Primavera</span>
+                  <span class="run-tag"><span class="dot red"></span> Belcotte &amp; Grand Combe</span>
+                  <span class="run-tag"><span class="dot black"></span> Beauvoir (Upper Jafferau)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-tight" style="background: rgba(7, 17, 28, 0.58);">
+              <strong style="color: var(--sky); font-size: 0.84rem;">🚡 Connecting to the Other Side</strong>
+              <p style="font-size: 0.81rem; color: var(--ice-200); margin-top: 4px; line-height: 1.45;">
+                Ski or ride the Jafferau Gondola down to town, then hop on the <strong>free town ski bus</strong> (runs every ~15 min) straight to Campo Smith. Remember the <strong>last gondola back up to Savoia is at 16:30!</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="photo-frame" style="min-height: 330px; cursor: zoom-in;" onclick="openLightbox('./assets/resort-action.jpg', 'Wide-open above-the-treeline carving on sunny Monte Jafferau')">
+            <img src="./assets/resort-action.jpg" alt="Skiing wide open slopes on Jafferau" />
+            <div class="photo-caption"><strong>Jafferau Bowls</strong> — Wide, sun-soaked terrain reaching 2,800m right above Hotel Savoia</div>
+          </div>
+        </div>
+
+        <!-- Sector 2: Colomion & Campo Smith -->
+        <div class="sector-panel" id="secPanel-colomion">
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <span class="badge badge-blue">🌲 Tree-Lined Cruisers</span>
+                <span class="badge badge-sky">1,312m – 2,100m</span>
+              </div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Campo Smith &amp; Colomion — The Heart of Bardo</h3>
+              <p style="font-size: 0.88rem; color: var(--ice-200); line-height: 1.55;">
+                The vibrant main hub right beside town. Campo Smith has gentle nursery runs, ski schools, rental shops, Harald's après-ski terrace, and the Alpine Coaster. Ride up to <strong>Pian del Sole (1,560m)</strong> and <strong>Punta Colomion (2,100m)</strong> for sheltered larch-forest runs — brilliant even on snowy or windy days!
+              </p>
+
+              <div style="margin-top: 14px;">
+                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-light);">Must-Ski Runs</strong>
+                <div class="run-list">
+                  <span class="run-tag"><span class="dot blue"></span> Chapelle (scenic cruise home)</span>
+                  <span class="run-tag"><span class="dot blue"></span> Baby Smith 1 &amp; 2</span>
+                  <span class="run-tag"><span class="dot red"></span> Fisi 50 (long marquee run)</span>
+                  <span class="run-tag"><span class="dot red"></span> Sole &amp; Rapillion</span>
+                  <span class="run-tag"><span class="dot black"></span> Aquila Nera</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-tight" style="background: rgba(7, 17, 28, 0.58);">
+              <strong style="color: var(--amber-light); font-size: 0.84rem;">🍝 Lunch Tip: Rifugio Pian del Sole</strong>
+              <p style="font-size: 0.81rem; color: var(--ice-200); margin-top: 4px; line-height: 1.45;">
+                Accessible by chairlift right from Campo Smith — sunny outdoor deck, cozy chalet interior, and classic Italian pasta &amp; hot chocolate!
+              </p>
+            </div>
+          </div>
+
+          <div class="photo-frame" style="min-height: 330px; cursor: zoom-in;" onclick="openLightbox('./assets/resort-winter-slopes.jpg', 'Campo Smith and Colomion tree-lined runs rising directly behind Bardonecchia')">
+            <img src="./assets/resort-winter-slopes.jpg" alt="Campo Smith and Colomion slopes" />
+            <div class="photo-caption"><strong>Colomion &amp; Campo Smith</strong> — Sheltered woodland runs directly linked to Melezet on skis</div>
+          </div>
+        </div>
+
+        <!-- Sector 3: Melezet & Chesal -->
+        <div class="sector-panel" id="secPanel-melezet">
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <span class="badge badge-emerald">🏅 2006 Olympic Venue</span>
+                <span class="badge badge-sky">1,360m – 2,400m</span>
+              </div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Les Arnauds, Chesal &amp; Melezet</h3>
+              <p style="font-size: 0.88rem; color: var(--ice-200); line-height: 1.55;">
+                Directly ski-linked from Colomion! Melezet hosted the <strong>2006 Turin Winter Olympics snowboarding events</strong> and is home to the famous Bardo Snowpark. Up at <strong>Chesal (1,800m)</strong>, hop on the protective-bubble <em>Chesal-Sellette</em> quad to reach sweeping blue &amp; red ridges at <strong>Selletta (2,230m)</strong> and <strong>Cresta Seba (2,263m)</strong>.
+              </p>
+
+              <div style="margin-top: 14px;">
+                <strong style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-light);">Signature Runs &amp; Zones</strong>
+                <div class="run-list">
+                  <span class="run-tag"><span class="dot blue"></span> Seba Panoramic Cruiser</span>
+                  <span class="run-tag"><span class="dot blue"></span> Bucaneve &amp; Granges Clos</span>
+                  <span class="run-tag"><span class="dot red"></span> Selletta &amp; Thabor</span>
+                  <span class="run-tag"><span class="dot red"></span> Olimpica (2006 Halfpipe area)</span>
+                  <span class="run-tag"><span class="dot black"></span> Vallon Cros (2,400m)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-tight" style="background: rgba(7, 17, 28, 0.58);">
+              <strong style="color: var(--emerald); font-size: 0.84rem;">✨ Father &amp; Daughter Highlight</strong>
+              <p style="font-size: 0.81rem; color: var(--ice-200); margin-top: 4px; line-height: 1.45;">
+                Grab a sunny terrace table at <strong>Chesal 1805</strong> — watch riders hit the Olympic snowpark and cruise the smooth blue/red runs back down through the pines!
+              </p>
+            </div>
+          </div>
+
+          <div class="photo-frame" style="min-height: 330px; cursor: zoom-in;" onclick="openLightbox('./assets/resort-hero.jpg', 'Larch-lined powder runs across the Colomion–Melezet ridge')">
+            <img src="./assets/resort-hero.jpg" alt="Skiing through larch trees in Bardonecchia" />
+            <div class="photo-caption"><strong>Melezet &amp; Chesal</strong> — Historic Olympic venue with playful snowparks &amp; scenic ridge cruisers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: SAVOIA MOUNTAIN RESORT ==================== -->
+    <section class="slide" data-title="Savoia Hotel">
+      <div class="slide-inner">
+        <div class="eyebrow">Your Mountain Sanctuary • Località Fregiusia, 2,000m</div>
+        <h2 class="slide-title">Savoia Mountain Resort (4★ Superior)</h2>
+        <p class="slide-lead">Tucked directly on the Jafferau pistes amidst alpine pines — wake up above the clouds, click into your skis outside the door, and unwind in the indoor pool &amp; snowy outdoor spa.</p>
+
+        <div class="grid-split">
+          <!-- Interactive Photo Gallery -->
+          <div>
+            <div class="gallery-main" id="hotelGalleryMain" onclick="openCurrentHotelLightbox()">
+              <img id="hotelMainImg" src="./assets/hotel-exterior.webp" alt="Savoia Mountain Resort exterior" />
+              <div class="photo-caption" id="hotelMainCap"><strong>Savoia Mountain Resort</strong> — Alpine timber architecture directly beside the Jafferau ski lift</div>
+            </div>
+
+            <div class="gallery-thumbs">
+              <div class="thumb active" onclick="setHotelPhoto(0, this)">
+                <img src="./assets/hotel-exterior.webp" alt="Hotel Exterior" />
+                <div class="thumb-lbl">Exterior</div>
+              </div>
+              <div class="thumb" onclick="setHotelPhoto(1, this)">
+                <img src="./assets/hotel-room.webp" alt="Alpine Suite" />
+                <div class="thumb-lbl">Rooms &amp; Suites</div>
+              </div>
+              <div class="thumb" onclick="setHotelPhoto(2, this)">
+                <img src="./assets/hotel-pool-1.jpg" alt="Indoor Pool" />
+                <div class="thumb-lbl">Indoor Pool</div>
+              </div>
+              <div class="thumb" onclick="setHotelPhoto(3, this)">
+                <img src="./assets/hotel-spa-winter.webp" alt="Winter Outdoor Spa" />
+                <div class="thumb-lbl">Winter Spa</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotel Highlights -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                <span class="badge badge-amber">⛷ True Ski-In / Ski-Out</span>
+                <span class="badge badge-sky">🏊 Heated Pool &amp; Spa</span>
+                <span class="badge badge-emerald">👨‍👧 Family-Friendly</span>
+              </div>
+              <p style="font-size: 0.86rem; color: var(--ice-200); line-height: 1.52;">
+                With <strong>76 cosy parquet-floored rooms &amp; chalets</strong>, Savoia feels like a peaceful, starry high-mountain retreat. Everything you need after a big ski day is right under one roof.
+              </p>
+
+              <div class="amenity-grid">
+                <div class="amenity">
+                  <strong>🎿 Slopeside Convenience</strong>
+                  <span>Step right onto Jafferau pistes &amp; Fregiusia-Plateau lift. On-site ski hire &amp; ski school.</span>
+                </div>
+                <div class="amenity">
+                  <strong>♨ Spa Anna Maria</strong>
+                  <span>Heated indoor swimming pool, outdoor winter hot tub, sauna, Turkish bath &amp; massages.</span>
+                </div>
+                <div class="amenity">
+                  <strong>🍽 Mountain Dining</strong>
+                  <span>Generous buffet breakfasts, panoramic terrace lunches &amp; multi-course Italian dinners.</span>
+                </div>
+                <div class="amenity">
+                  <strong>🧸 Family &amp; Lounge</strong>
+                  <span>Warm lounge bar for hot chocolate, kids' play zone, gym &amp; free Wi-Fi in common areas.</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; color: var(--slate-300);">
+              <span><strong>Check-in:</strong> From 16:00 (notify for late arrival)</span>
+              <span><strong>Check-out:</strong> By 11:00 (bag storage available)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: FOOD, APRES & FUN ==================== -->
+    <section class="slide" data-title="Food & Fun">
+      <div class="slide-inner">
+        <div class="eyebrow">Beyond the Pistes</div>
+        <h2 class="slide-title">Italian Mountain Food, Après-Ski &amp; Family Fun</h2>
+        <p class="slide-lead">Great ski trips aren't just about the runs — Bardonecchia pairs famous Piedmontese comfort food with memorable off-slope adventures for you and your daughter.</p>
+
+        <div class="grid-3">
+          <!-- Card 1: Alpine Coaster -->
+          <div class="media-card">
+            <div class="media-card-img" onclick="openLightbox('./assets/resort-alpine-coaster.jpg', 'The Campo Smith Alpine Coaster — over 1,000m of two-seater mountain toboggan fun!')">
+              <img src="./assets/resort-alpine-coaster.jpg" alt="Bardonecchia Alpine Coaster" />
+            </div>
+            <div class="media-card-body">
+              <span class="badge badge-amber" style="align-self: flex-start;">🎢 Top Daughter Highlight</span>
+              <h3>The Alpine Coaster &amp; Town Fun</h3>
+              <p>Right at Campo Smith, hop into a two-seater rail toboggan winding over 1,000m through the snowy woods — you control the brakes!</p>
+              <ul class="mini-list">
+                <li><strong>Alpine Coaster</strong> — fast or gentle, pure smiles</li>
+                <li><strong>Via Medail</strong> — pedestrian stroll &amp; Italian gelato</li>
+                <li><strong>Natural ice rink &amp; cinema</strong> in town</li>
+                <li><strong>Savoia Pool &amp; Hot Tub</strong> back at 2,000m</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 2: Mountain Dining -->
+          <div class="media-card">
+            <div class="media-card-img" onclick="openLightbox('./assets/resort-dining.jpg', 'Rifugio Pian del Sole glowing in the snow at 1,560m')">
+              <img src="./assets/resort-dining.jpg" alt="Rifugio Pian del Sole mountain restaurant" />
+            </div>
+            <div class="media-card-body">
+              <span class="badge badge-emerald" style="align-self: flex-start;">🍝 Piedmontese Classics</span>
+              <h3>On-Mountain Huts &amp; Dining</h3>
+              <p>Reasonably priced, authentic Italian mountain food — think rich hot chocolate, wood-fired pizza, polenta concia, and fresh pasta.</p>
+              <ul class="mini-list">
+                <li><strong>Rifugio Pian del Sole (1,560m)</strong> — iconic chalet</li>
+                <li><strong>Chesal 1805</strong> — sunny Olympic-side deck</li>
+                <li><strong>Harald's</strong> — modern hub at Campo Smith base</li>
+                <li><strong>Savoia Restaurant</strong> — effortless evening dining</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 3: Apres-Ski -->
+          <div class="media-card">
+            <div class="media-card-img" onclick="openLightbox('./assets/resort-apres-ski.jpg', 'Saturday evening après-ski atmosphere at Campo Smith')">
+              <img src="./assets/resort-apres-ski.jpg" alt="Bardonecchia apres-ski" />
+            </div>
+            <div class="media-card-body">
+              <span class="badge badge-sky" style="align-self: flex-start;">🎵 Weekend Atmosphere</span>
+              <h3>Relaxed, Family-Friendly Après</h3>
+              <p>Peaceful and cosy on Friday, then buzzing with cheerful Italian weekend energy on Saturday afternoon as Turin skiers arrive.</p>
+              <ul class="mini-list">
+                <li><strong>Harald's Terrace</strong> — Aperol Spritz &amp; music in ski boots</li>
+                <li><strong>Safe snow play</strong> right beside the terrace</li>
+                <li><strong>Peaceful evenings</strong> up at Savoia under the stars</li>
+                <li><strong>Zero pretentiousness</strong> — warm local welcome</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: 3-DAY ITINERARY ==================== -->
+    <section class="slide" data-title="Itinerary">
+      <div class="slide-inner">
+        <div class="eyebrow">Tailored to Your Exact Flights</div>
+        <h2 class="slide-title">Suggested 3-Day Ski Plan</h2>
+        <p class="slide-lead">A balanced, stress-free itinerary making the absolute most of your Thursday evening arrival and late Sunday night return flight.</p>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" id="dayTab-0" onclick="switchDay(0)">Thu 7 Jan • Arrival</button>
+          <button class="tab-btn" id="dayTab-1" onclick="switchDay(1)">Fri 8 Jan • Day 1: Jafferau</button>
+          <button class="tab-btn" id="dayTab-2" onclick="switchDay(2)">Sat 9 Jan • Day 2: Colomion &amp; Coaster</button>
+          <button class="tab-btn" id="dayTab-3" onclick="switchDay(3)">Sun 10 Jan • Day 3: Final Laps &amp; Home</button>
+        </div>
+
+        <div class="card" id="itineraryBox"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: PASS CALCULATOR & ESSENTIALS ==================== -->
+    <section class="slide" data-title="Passes & Tips">
+      <div class="slide-inner">
+        <div class="eyebrow">2026/27 Season Rates &amp; Practical Guide</div>
+        <h2 class="slide-title">Ski Pass Estimator &amp; Mountain Essentials</h2>
+        <p class="slide-lead">Estimate your lift pass costs for 8–10 Jan 2027 (standard post-Epiphany season — great value right after peak Christmas/New Year rates end on Jan 6!).</p>
+
+        <div class="grid-split">
+          <!-- Interactive Calculator -->
+          <div class="card">
+            <h3 style="font-size: 1.08rem; margin-bottom: 14px; color: #fff;">🎟 Interactive Lift Pass Estimator (2 People)</h3>
+
+            <div class="calc-group">
+              <span class="calc-label">Number of Ski Days</span>
+              <div class="seg-control">
+                <button class="seg-btn" onclick="setCalc('days', 1, this)">1 Day</button>
+                <button class="seg-btn" onclick="setCalc('days', 2, this)">2 Days</button>
+                <button class="seg-btn active" onclick="setCalc('days', 3, this)">3 Days (Fri–Sun)</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">Daughter's Pass Tier</span>
+              <div class="seg-control">
+                <button class="seg-btn" onclick="setCalc('tier', 'baby', this)">Baby (Born ≥ Dec 2018)</button>
+                <button class="seg-btn active" onclick="setCalc('tier', 'junior', this)">Under-16 Junior</button>
+                <button class="seg-btn" onclick="setCalc('tier', 'adult', this)">Adult (16+)</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">Ski Area Coverage</span>
+              <div class="seg-control">
+                <button class="seg-btn active" onclick="setCalc('area', 'full', this)">Full Area (All 3 Sectors)</button>
+                <button class="seg-btn" onclick="setCalc('area', 'jafferau', this)">Jafferau Only</button>
+              </div>
+            </div>
+
+            <div class="calc-total-box">
+              <div>
+                <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ice-200);">Estimated Total (Duncan + Daughter)</div>
+                <div id="calcBreakdown" style="font-size: 0.82rem; color: var(--slate-300); margin-top: 4px;">Includes 1 weekday (Fri) + 2 weekend days (Sat–Sun) + 2× €10 Bardo Cards</div>
+              </div>
+              <div class="calc-price" id="calcTotal">€290</div>
+            </div>
+
+            <p style="font-size: 0.74rem; color: var(--slate-400); margin-top: 10px;">
+              *Guide estimates based on published 2026/27 Bardonecchia rates (Adult weekday €44 / weekend €51; Jafferau-only €37/day; Under-16 ~€42/day; Baby €15/day; reloadable Bardo Card €10 each). Multi-day online bundles on bardonecchiaski.com often save slightly more!
+            </p>
+          </div>
+
+          <!-- Quick Reference Essentials -->
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="card card-tight">
+              <h4 style="color: var(--amber-light); font-size: 0.92rem; margin-bottom: 8px;">⏱ Key Operating Times</h4>
+              <ul class="mini-list">
+                <li><strong>Jafferau Gondola:</strong> 08:40 first up • <strong>16:30 last up</strong></li>
+                <li><strong>Ski Lifts:</strong> Typically 08:45/09:00 – 16:30</li>
+                <li><strong>Free Town Ski Bus:</strong> Every ~15 mins (Station ↔ Campo Smith ↔ Jafferau base)</li>
+                <li><strong>Hotel Check-out:</strong> 11:00 AM (leave bags for Sunday skiing)</li>
+              </ul>
+            </div>
+
+            <div class="card card-tight">
+              <h4 style="color: var(--sky); font-size: 0.92rem; margin-bottom: 8px;">🎿 Rental, Passes &amp; Ski School</h4>
+              <ul class="mini-list">
+                <li><strong>On-site at Savoia:</strong> Equipment hire &amp; ski school right at the hotel door — zero lugging skis on morning 1!</li>
+                <li><strong>Online Pass Pickup:</strong> Buy online via <em>bardonecchiaski.com</em> to skip Saturday queues at ticket windows.</li>
+                <li><strong>Italian Law:</strong> Ski helmets are mandatory for under-18s (and strongly recommended for everyone), plus <strong>third-party ski liability insurance</strong> is legally required on Italian slopes (check your travel insurance or add it when buying your lift pass for ~€3/day!).</li>
+              </ul>
+            </div>
+
+            <div class="card card-tight" style="border-color: rgba(220, 38, 38, 0.35);">
+              <h4 style="color: #fca5a5; font-size: 0.92rem; margin-bottom: 6px;">🚑 Emergency &amp; Useful Contacts</h4>
+              <p style="font-size: 0.82rem; color: var(--ice-200); line-height: 1.5;">
+                <strong>EU Emergency / Mountain Rescue:</strong> <strong>112</strong> &nbsp;•&nbsp;
+                <strong>Hotel Address:</strong> Località Fregiusia, 10052 Bardonecchia (TO), Italy &nbsp;•&nbsp;
+                <strong>Currency:</strong> Euro (€), cards widely accepted everywhere.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: INTERACTIVE CHECKLIST ==================== -->
+    <section class="slide" data-title="Checklist">
+      <div class="slide-inner">
+        <div class="eyebrow">Ready for Takeoff • Saves Automatically</div>
+        <h2 class="slide-title">Father &amp; Daughter Pre-Trip Checklist</h2>
+        <p class="slide-lead">Tick items off together as you pack — tailored for Ryanair Priority + 2 Cabin Bags, Italian slope rules, and Savoia Resort's pool &amp; outdoor winter spa!</p>
+
+        <div class="check-progress-wrap">
+          <div class="check-bar"><div class="check-bar-fill" id="checkBarFill"></div></div>
+          <div id="checkCount" style="font-weight: 800; font-size: 0.9rem; color: var(--amber-light); white-space: nowrap;">0 / 18 ready</div>
+          <button class="map-chip" onclick="resetChecklist()">↺ Reset</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-tight">
+            <h3 style="font-size: 0.96rem; color: var(--sky);">✈ Travel &amp; Admin</h3>
+            <ul class="checklist" id="list-travel"></ul>
+          </div>
+          <div class="card card-tight">
+            <h3 style="font-size: 0.96rem; color: var(--amber-light);">⛷ Ski Kit &amp; Layers</h3>
+            <ul class="checklist" id="list-ski"></ul>
+          </div>
+          <div class="card card-tight">
+            <h3 style="font-size: 0.96rem; color: var(--emerald);">🏨 Savoia Hotel &amp; Spa</h3>
+            <ul class="checklist" id="list-hotel"></ul>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; text-align: center; font-size: 0.92rem; color: var(--ice-200);">
+          Have an unforgettable ski holiday in Bardonecchia, Duncan &amp; daughter! 🏔🎿✨
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <footer class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" onclick="prevSlide()">← Previous</button>
+    <div class="slide-counter" id="slideCounter">1 / 10 • Welcome</div>
+    <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next →</button>
+  </footer>
+
+  <!-- Slide Overview Modal -->
+  <div class="modal-backdrop" id="overviewModal" onclick="if(event.target===this) closeOverview()">
+    <div class="overview-box">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 4px;">Quick Jump</div>
+          <h3 style="font-size: 1.3rem;">All 10 Presentation Slides</h3>
+        </div>
+        <button class="icon-btn" onclick="closeOverview()">✕ Close</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <button class="close-modal-btn" onclick="closeLightbox()" aria-label="Close image">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= SLIDE NAVIGATION ================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+
+    const pillContainer = document.getElementById('chapterPills');
+    const overviewGrid = document.getElementById('overviewGrid');
+
+    slides.forEach((s, idx) => {
+      const title = s.dataset.title || `Slide ${idx + 1}`;
+      const pill = document.createElement('button');
+      pill.className = 'pill-btn' + (idx === 0 ? ' active' : '');
+      pill.textContent = title;
+      pill.onclick = () => goToSlide(idx);
+      pillContainer.appendChild(pill);
+
+      const card = document.createElement('div');
+      card.className = 'overview-card' + (idx === 0 ? ' current' : '');
+      card.innerHTML = `<div class="overview-num">SLIDE ${idx + 1}</div><div class="overview-title">${title}</div>`;
+      card.onclick = () => { goToSlide(idx); closeOverview(); };
+      overviewGrid.appendChild(card);
+    });
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+      slides[currentSlide].scrollTop = 0;
+
+      const title = slides[currentSlide].dataset.title;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length} • ${title}`;
+      document.getElementById('progressFill').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+
+      document.querySelectorAll('.pill-btn').forEach((p, i) => {
+        p.classList.toggle('active', i === currentSlide);
+        if (i === currentSlide) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      document.querySelectorAll('.overview-card').forEach((c, i) => c.classList.toggle('current', i === currentSlide));
+
+      if (currentSlide === 3) {
+        setTimeout(() => focusMap('all'), 60);
+      }
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightboxModal').classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        return;
+      }
+      if (document.getElementById('overviewModal').classList.contains('open')) {
+        if (e.key === 'Escape' || e.key.toLowerCase() === 'g') closeOverview();
+        return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT')) {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'g') {
+        openOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key >= '1' && e.key <= '9') {
+        goToSlide(parseInt(e.key, 10) - 1);
+      } else if (e.key === '0') {
+        goToSlide(9);
+      }
+    });
+
+    function openOverview() { document.getElementById('overviewModal').classList.add('open'); }
+    function closeOverview() { document.getElementById('overviewModal').classList.remove('open'); }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    /* ================= LIGHTBOX ================= */
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    /* ================= LIVE COUNTDOWN ================= */
+    const departureTime = new Date('2027-01-07T19:00:00Z').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, departureTime - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= SLIDE 3: PISTE TIPS ================= */
+    const pisteTips = {
+      blue: {
+        border: 'rgba(59, 130, 246, 0.45)',
+        html: '<strong>Blue Runs (Easy / Confidence Builders):</strong> Gentle nursery slopes at Campo Smith and Fregiusia (right outside Hotel Savoia!), plus gorgeous long tree-lined cruisers like <em>Chapelle</em>, <em>Seba</em>, and <em>Selletta</em>.'
+      },
+      red: {
+        border: 'rgba(239, 68, 68, 0.45)',
+        html: '<strong>Red Runs (Intermediate Sweet Spot):</strong> Bardonecchia\'s biggest strength! Carve wide sunlit reds on Jafferau (<em>Ripert</em>, <em>Gran Pista</em>, <em>Panoramica</em>) and long woodland descents on Colomion (<em>Fisi 50</em>, <em>Sole</em>).'
+      },
+      black: {
+        border: 'rgba(203, 213, 225, 0.45)',
+        html: '<strong>Black Runs (Advanced &amp; Steep):</strong> Concentrated high up on Jafferau (<em>Beauvoir</em>) plus steeper wooded pitches like <em>Aquila Nera</em> and rugged upper terrain out towards <em>Vallon Cros</em> (2,400m).'
+      }
+    };
+    function showPisteTip(level) {
+      ['blue', 'red', 'black'].forEach(l => document.getElementById('pisteBtn-' + l).classList.toggle('active', l === level));
+      const box = document.getElementById('pisteTipBox');
+      box.style.borderColor = pisteTips[level].border;
+      box.innerHTML = pisteTips[level].html;
+    }
+
+    /* ================= SLIDE 4: INTERACTIVE SKI MAP ================= */
+    const mapViewport = document.getElementById('mapViewport');
+    const mapStage = document.getElementById('mapStage');
+    const mapImg = document.getElementById('skiMapImg');
+
+    let mapState = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
+
+    function applyMapTransform(animate = false) {
+      mapStage.style.transition = animate ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      mapStage.style.transform = `translate(${mapState.x}px, ${mapState.y}px) scale(${mapState.scale})`;
+      document.getElementById('mapZoomReadout').textContent = `Zoom: ${Math.round(mapState.scale * 100)}% • Drag to pan`;
+    }
+
+    function clampMap() {
+      const vw = mapViewport.clientWidth;
+      const vh = mapViewport.clientHeight;
+      const iw = mapImg.clientWidth * mapState.scale;
+      const ih = mapImg.clientHeight * mapState.scale;
+      if (iw <= vw) {
+        mapState.x = (vw - iw) / 2;
+      } else {
+        mapState.x = Math.min(20, Math.max(vw - iw - 20, mapState.x));
+      }
+      if (ih <= vh) {
+        mapState.y = (vh - ih) / 2;
+      } else {
+        mapState.y = Math.min(20, Math.max(vh - ih - 20, mapState.y));
+      }
+    }
+
+    function focusMap(preset) {
+      ['all', 'jafferau', 'campo', 'melezet'].forEach(p => {
+        document.getElementById('zoomPreset-' + p).classList.toggle('active', p === preset);
+      });
+      const vw = mapViewport.clientWidth || 1000;
+      const vh = mapViewport.clientHeight || 500;
+      const baseW = mapImg.clientWidth || 1200;
+      const baseH = mapImg.clientHeight || 530;
+
+      if (preset === 'all') {
+        mapState.scale = Math.min(vw / baseW, vh / baseH) * 0.98;
+        mapState.x = (vw - baseW * mapState.scale) / 2;
+        mapState.y = (vh - baseH * mapState.scale) / 2;
+      } else if (preset === 'jafferau') {
+        mapState.scale = Math.max(1.55, (vw / baseW) * 2.1);
+        mapState.x = vw * 0.46 - (baseW * 0.20) * mapState.scale;
+        mapState.y = vh * 0.45 - (baseH * 0.42) * mapState.scale;
+        selectPin('savoia');
+      } else if (preset === 'campo') {
+        mapState.scale = Math.max(1.5, (vw / baseW) * 2.0);
+        mapState.x = vw * 0.5 - (baseW * 0.46) * mapState.scale;
+        mapState.y = vh * 0.55 - (baseH * 0.68) * mapState.scale;
+        selectPin('campoSmith');
+      } else if (preset === 'melezet') {
+        mapState.scale = Math.max(1.5, (vw / baseW) * 2.0);
+        mapState.x = vw * 0.52 - (baseW * 0.68) * mapState.scale;
+        mapState.y = vh * 0.5 - (baseH * 0.55) * mapState.scale;
+        selectPin('chesal');
+      }
+      clampMap();
+      applyMapTransform(true);
+    }
+
+    function zoomMap(factor, centerX, centerY) {
+      const vw = mapViewport.clientWidth;
+      const vh = mapViewport.clientHeight;
+      const cx = centerX ?? vw / 2;
+      const cy = centerY ?? vh / 2;
+      const prevScale = mapState.scale;
+      const nextScale = Math.min(3.5, Math.max(0.65, prevScale * factor));
+      mapState.x = cx - ((cx - mapState.x) / prevScale) * nextScale;
+      mapState.y = cy - ((cy - mapState.y) / prevScale) * nextScale;
+      mapState.scale = nextScale;
+      clampMap();
+      applyMapTransform(centerX === undefined);
+    }
+
+    const activePointers = new Map();
+    let pinchStartDist = null;
+    let pinchStartScale = 1;
+
+    mapViewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.map-pin') || e.target.closest('.map-popover')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      mapViewport.setPointerCapture(e.pointerId);
+      if (activePointers.size === 1) {
+        mapState.dragging = true;
+        mapState.startX = e.clientX - mapState.x;
+        mapState.startY = e.clientY - mapState.y;
+      } else if (activePointers.size === 2) {
+        mapState.dragging = false;
+        const pts = Array.from(activePointers.values());
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        pinchStartScale = mapState.scale;
+      }
+    });
+    mapViewport.addEventListener('pointermove', (e) => {
+      if (!activePointers.has(e.pointerId)) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2 && pinchStartDist) {
+        const pts = Array.from(activePointers.values());
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const rect = mapViewport.getBoundingClientRect();
+        const midX = ((pts[0].x + pts[1].x) / 2) - rect.left;
+        const midY = ((pts[0].y + pts[1].y) / 2) - rect.top;
+        const targetScale = Math.min(3.5, Math.max(0.65, pinchStartScale * (dist / pinchStartDist)));
+        const factor = targetScale / mapState.scale;
+        zoomMap(factor, midX, midY);
+        return;
+      }
+      if (!mapState.dragging) return;
+      mapState.x = e.clientX - mapState.startX;
+      mapState.y = e.clientY - mapState.startY;
+      clampMap();
+      applyMapTransform(false);
+    });
+    const endPointer = (e) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStartDist = null;
+      if (activePointers.size === 0) mapState.dragging = false;
+    };
+    mapViewport.addEventListener('pointerup', endPointer);
+    mapViewport.addEventListener('pointercancel', endPointer);
+    mapViewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = mapViewport.getBoundingClientRect();
+      zoomMap(e.deltaY < 0 ? 1.15 : 0.87, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    function toggleMapPins() {
+      const hidden = mapStage.classList.toggle('pins-hidden');
+      document.getElementById('togglePinsBtn').textContent = hidden ? '📍 Show Pins' : '📍 Hide Pins';
+    }
+
+    const pinData = {
+      savoia: {
+        title: '🏨 Savoia Mountain Resort — Bardonecchia 2000',
+        badge: '<span class="badge badge-amber">Your Hotel</span>',
+        body: 'Located right at Fregiusia (Bardonecchia 2000) beside the Jafferau gondola top station and Plateau chairlift! Step straight out of the ski room onto the snow, with beginner carpets nearby and soaring red cruisers up to 2,800m.'
+      },
+      jafferauTop: {
+        title: '⛰ Monte Jafferau Summit (2,807m)',
+        badge: '<span class="badge badge-red">Highest Point</span>',
+        body: 'Reached via the Testa del Ban lift. Wide-open high-alpine bowls above the treeline with epic panoramic views over the Susa Valley and thrilling red & black descents like Ripert, Gran Pista & Beauvoir.'
+      },
+      gondolaBase: {
+        title: '🚡 Jafferau Gondola Base (Town Side)',
+        badge: '<span class="badge badge-sky">08:40 – 16:30</span>',
+        body: 'Links the valley floor directly up to Bardonecchia 2000 / Savoia Hotel in minutes! Free ski buses connect here to Campo Smith & the train station every ~15 minutes. Don\'t miss the 16:30 last gondola up!'
+      },
+      campoSmith: {
+        title: '🎢 Campo Smith & Alpine Coaster (1,312m)',
+        badge: '<span class="badge badge-emerald">Main Hub</span>',
+        body: 'The lively base of Bardonecchia! Features gentle nursery slopes, Harald\'s Restaurant & Après-Ski terrace, ski rental, and the 1,000m two-seater Alpine Coaster toboggan run.'
+      },
+      pianDelSole: {
+        title: '🍽 Pian del Sole (1,560m)',
+        badge: '<span class="badge badge-amber">Lunch Stop</span>',
+        body: 'Mid-mountain sun terrace reachable by chairlift directly from Campo Smith. Home to the atmospheric Rifugio Pian del Sole — perfect for pasta, polenta, or hot chocolate!'
+      },
+      colomion: {
+        title: '🎿 Punta Colomion (2,100m)',
+        badge: '<span class="badge badge-blue">Woodland Runs</span>',
+        body: 'Scenic summit connecting Campo Smith to Les Arnauds & Melezet. Enjoy sheltered, pine-lined runs like Fisi 50 and Sole — brilliant visibility even if clouds roll in.'
+      },
+      chesal: {
+        title: '⛷ Chesal 1805 Hub (1,800m)',
+        badge: '<span class="badge badge-sky">Crossroads</span>',
+        body: 'Central mid-mountain meeting spot above Melezet. Ride the bubble quad to Selletta (2,230m) or cruise the wide blue runs from Cresta Seba (2,263m).'
+      },
+      melezet: {
+        title: '🏂 Melezet Olympic Venue (1,360m)',
+        badge: '<span class="badge badge-emerald">2006 Olympics</span>',
+        body: 'Historic host of the 2006 Turin Winter Olympics snowboarding events! Features the Bardo Snowpark, Olympic halfpipe zone, and sunny runs back down into the valley.'
+      }
+    };
+
+    function selectPin(key, ev) {
+      if (ev) ev.stopPropagation();
+      document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('selected'));
+      if (ev && ev.currentTarget) ev.currentTarget.classList.add('selected');
+      const d = pinData[key];
+      document.getElementById('popTitle').innerHTML = `${d.title} ${d.badge}`;
+      document.getElementById('popBody').textContent = d.body;
+    }
+
+    mapImg.addEventListener('load', () => focusMap('all'));
+    window.addEventListener('resize', () => { if (currentSlide === 3) focusMap('all'); });
+
+    /* ================= SLIDE 5: SECTORS ================= */
+    function switchSector(key) {
+      ['jafferau', 'colomion', 'melezet'].forEach(k => {
+        document.getElementById('secTab-' + k).classList.toggle('active', k === key);
+        document.getElementById('secPanel-' + k).classList.toggle('active', k === key);
+      });
+    }
+
+    /* ================= SLIDE 6: HOTEL GALLERY ================= */
+    const hotelPhotos = [
+      { src: './assets/hotel-exterior.webp', cap: '<strong>Savoia Mountain Resort</strong> — Alpine timber architecture directly beside the Jafferau ski lift' },
+      { src: './assets/hotel-room.webp', cap: '<strong>Alpine Suites &amp; Rooms</strong> — Warm wood panelling, parquet floors &amp; cosy mountain views' },
+      { src: './assets/hotel-pool-1.jpg', cap: '<strong>Heated Indoor Pool</strong> — Swim and relax indoors right after finishing your ski runs' },
+      { src: './assets/hotel-spa-winter.webp', cap: '<strong>Outdoor Winter Spa</strong> — Steaming hot tub overlooking snow-covered alpine peaks at dusk' }
+    ];
+    let currentHotelIdx = 0;
+
+    function setHotelPhoto(idx, el) {
+      currentHotelIdx = idx;
+      document.getElementById('hotelMainImg').src = hotelPhotos[idx].src;
+      document.getElementById('hotelMainCap').innerHTML = hotelPhotos[idx].cap;
+      document.querySelectorAll('.gallery-thumbs .thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function openCurrentHotelLightbox() {
+      const p = hotelPhotos[currentHotelIdx];
+      openLightbox(p.src, p.cap.replace(/<[^>]+>/g, ''));
+    }
+
+    /* ================= SLIDE 8: 3-DAY ITINERARY ================= */
+    const itineraryDays = [
+      {
+        badge: 'Thursday 7 January 2027',
+        headline: 'Touchdown in Turin & Mountain Ascent',
+        summary: 'Evening flight from Stansted, smooth transfer up the Susa Valley, and wake up tomorrow right on the pistes!',
+        slots: [
+          { time: '17:00 – 19:00', title: 'Stansted Departure (FR464)', desc: 'Priority boarding with 2 cabin bags each. Have passports ready for the EU Entry/Exit System (EES) on arrival in Turin.' },
+          { time: '22:00 – 23:30', title: 'Turin (TRN) → Bardonecchia', desc: 'Collect your winter-tyre rental car or meet your pre-booked transfer driver. Fast 1h 15m run straight up the A32 motorway.' },
+          { time: '23:30 – 00:00', title: 'Ascent to Savoia (2,000m)', desc: 'Drive 20–25 min up the snowy Fregiusia road straight to Savoia Mountain Resort. Pre-arranged late check-in, unpack & get cosy!' }
+        ]
+      },
+      {
+        badge: 'Friday 8 January 2027 • Quiet Weekday!',
+        headline: 'Day 1: Ski-In / Ski-Out Jafferau Discovery',
+        summary: 'Zero queues, zero commuting — step straight out of Savoia onto the snow and enjoy uncrowded Friday pistes!',
+        slots: [
+          { time: '08:30 – 12:30', title: 'First Tracks on Jafferau', desc: 'Mountain buffet breakfast, grab ski hire right at Savoia, warm up at Fregiusia/Plateau, then ride up towards Testa del Ban (2,800m) for wide sunny runs like Ripert & Panoramica.' },
+          { time: '12:30 – 16:00', title: 'Sunny Lunch & Afternoon Laps', desc: 'Refuel on a mountain terrace with pasta or pizza, then cruise Gran Pista and Belcotte while weekday slopes are wonderfully quiet.' },
+          { time: '16:30 – 21:00', title: 'Spa Anna Maria & Cozy Dinner', desc: 'Ski right to the hotel door! Dip into the heated indoor pool & steaming outdoor winter hot tub, followed by a relaxed multi-course Italian dinner at Savoia.' }
+        ]
+      },
+      {
+        badge: 'Saturday 9 January 2027 • Big Adventure Day',
+        headline: 'Day 2: Colomion, Melezet Olympics & Alpine Coaster',
+        summary: 'Explore the other side of Bardonecchia, cruise the 2006 Olympic runs, and ride the famous Alpine Coaster together!',
+        slots: [
+          { time: '08:45 – 12:30', title: 'Gondola Down → Campo Smith & Melezet', desc: 'Take the Jafferau Gondola down + free ski bus to Campo Smith. Ride up to Colomion (2,100m) and ski across to Chesal 1805, Selletta & the 2006 Olympic snowpark!' },
+          { time: '12:30 – 15:30', title: 'Rifugio Lunch & Alpine Coaster!', desc: 'Lunch at Rifugio Pian del Sole or Chesal 1805, cruise the Chapelle blue back to Campo Smith, then race down the 1,000m Alpine Coaster together!' },
+          { time: '15:30 – 16:30', title: 'Hot Chocolate at Harald\'s & Gondola Up', desc: 'Soak up lively Saturday après-ski at Harald\'s, then hop on the free bus back to catch the Jafferau Gondola BEFORE the 16:30 last ascent! (Or drive down for dinner on Via Medail.)' }
+        ]
+      },
+      {
+        badge: 'Sunday 10 January 2027 • Bonus Full Ski Day!',
+        headline: 'Day 3: Final Morning Laps & Late Evening Flight Home',
+        summary: 'Thanks to your 22:00 return flight, you don\'t waste Sunday travelling — get a full final day in the snow!',
+        slots: [
+          { time: '08:30 – 11:00', title: 'Pack, Checkout & Morning Laps', desc: 'Pack bags before breakfast, check out by 11:00 AM and store luggage at Savoia reception. Hit your favourite Jafferau runs one last time!' },
+          { time: '12:30 – 16:15', title: 'Farewell Mountain Lunch & Final Runs', desc: 'Enjoy a leisurely final Italian mountain lunch, soak up the views at 2,800m, return rental gear at Savoia, and change into travel clothes.' },
+          { time: '17:30 – 23:00', title: 'Drive to Turin (TRN) & Fly Home (FR465)', desc: 'Leave Savoia around 17:30–18:00 (25m down mountain + 1h 15m to TRN) to arrive comfortably by 19:45 for your 22:00 flight — landing back at Stansted at 23:00!' }
+        ]
+      }
+    ];
+
+    function switchDay(idx) {
+      [0, 1, 2, 3].forEach(i => document.getElementById('dayTab-' + i).classList.toggle('active', i === idx));
+      const d = itineraryDays[idx];
+      document.getElementById('itineraryBox').innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="badge badge-amber" style="margin-bottom:8px;">${d.badge}</span>
+            <h3 style="font-size:1.3rem; color:#fff;">${d.headline}</h3>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:var(--ice-200); margin-bottom:14px;">${d.summary}</p>
+        <div class="timeline-grid">
+          ${d.slots.map(s => `
+            <div class="slot-card">
+              <div class="slot-time">${s.time}</div>
+              <div class="slot-title">${s.title}</div>
+              <div class="slot-desc">${s.desc}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    switchDay(0);
+
+    /* ================= SLIDE 9: PASS CALCULATOR ================= */
+    const calcState = { days: 3, tier: 'junior', area: 'full' };
+    function setCalc(field, val, btn) {
+      calcState[field] = val;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
+    }
+    function updateCalc() {
+      const { days, tier, area } = calcState;
+      let adultTotal = 0;
+      let daughterTotal = 0;
+
+      if (area === 'jafferau') {
+        adultTotal = days * 37;
+        daughterTotal = days * (tier === 'baby' ? 15 : tier === 'junior' ? 32 : 37);
+      } else {
+        // Fri = weekday (€44), Sat/Sun = weekend (€51)
+        const adultDays = [44, 51, 51].slice(0, days);
+        adultTotal = adultDays.reduce((a, b) => a + b, 0);
+        if (tier === 'baby') daughterTotal = days * 15;
+        else if (tier === 'junior') daughterTotal = days * 42;
+        else daughterTotal = adultTotal;
+      }
+      const cards = 20; // 2x €10 Bardo Card
+      const total = adultTotal + daughterTotal + cards;
+      document.getElementById('calcTotal').textContent = `€${total}`;
+      const tierLbl = tier === 'baby' ? 'Baby' : tier === 'junior' ? 'Under-16' : 'Adult';
+      const areaLbl = area === 'full' ? 'Full Area' : 'Jafferau Only';
+      document.getElementById('calcBreakdown').textContent =
+        `Duncan €${adultTotal} + Daughter (${tierLbl}) €${daughterTotal} + €20 Bardo Cards • ${days} day${days > 1 ? 's' : ''} (${areaLbl})`;
+    }
+    updateCalc();
+
+    /* ================= SLIDE 10: INTERACTIVE CHECKLIST ================= */
+    const checklistData = {
+      travel: [
+        'Passports (valid for EU entry & EES check)',
+        'Ryanair app downloaded + digital boarding passes',
+        'Priority & 2 Cabin Bags packed within size limits',
+        'Winter transfer / hire car with snow chains confirmed',
+        'Emailed Savoia Resort re: ~23:45 late arrival on 7 Jan',
+        'Ski travel insurance (must include Italy third-party liability!)'
+      ],
+      ski: [
+        'Ski jackets, salopettes & warm mid-layers',
+        'Thermal base layers & 3 pairs of proper ski socks',
+        'Waterproof ski gloves / mittens + neck warmer (buff)',
+        'Ski goggles (sunny + flat-light lens) & sunglasses',
+        'Helmets (mandatory for under-18s in Italy; or hire on-site)',
+        'High-SPF lip balm & alpine suncream'
+      ],
+      hotel: [
+        'Swimwear for Savoia\'s heated indoor pool & outdoor hot tub!',
+        'Flip-flops / sliders for Spa Anna Maria',
+        'Warm snow boots with good grip for icy Fregiusia paths',
+        'EU 2-pin plug adapters (Type C / L) + power bank',
+        'Small ski backpack for water, snacks & spare layer',
+        'Cosy evening clothes for hotel dinner & Via Medail stroll'
+      ]
+    };
+
+    const STORAGE_KEY = 'bardonecchia_2027_checklist_v1';
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+    function renderChecklist() {
+      let total = 0;
+      let done = 0;
+      Object.entries(checklistData).forEach(([group, items]) => {
+        const ul = document.getElementById('list-' + group);
+        ul.innerHTML = '';
+        items.forEach((text, idx) => {
+          const id = `${group}_${idx}`;
+          total++;
+          const isChecked = !!savedChecks[id];
+          if (isChecked) done++;
+          const li = document.createElement('li');
+          li.className = 'check-item' + (isChecked ? ' done' : '');
+          li.innerHTML = `<input type="checkbox" id="${id}" ${isChecked ? 'checked' : ''} /><span>${text}</span>`;
+          li.onclick = (e) => {
+            if (e.target.tagName !== 'INPUT') {
+              const cb = li.querySelector('input');
+              cb.checked = !cb.checked;
+            }
+            savedChecks[id] = li.querySelector('input').checked;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch (err) {}
+            renderChecklist();
+          };
+          ul.appendChild(li);
+        });
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('checkBarFill').style.width = `${pct}%`;
+      document.getElementById('checkCount').textContent = `${done} / ${total} ready (${pct}%)`;
+    }
+
+    function resetChecklist() {
+      savedChecks = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderChecklist();
+    }
+    renderChecklist();
+
+    /* ================= GENTLE AMBIENT SNOW ================= */
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.4 + 0.8,
+        d: Math.random() * 0.7 + 0.35,
+        drift: Math.random() * 0.6 - 0.3
+      }));
+    }
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow);
+
+    function animateSnow() {
+      if (snowEnabled) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += f.drift + Math.sin(f.y * 0.012) * 0.35;
+          if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width + 5) f.x = -5;
+          if (f.x < -5) f.x = canvas.width + 5;
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      canvas.classList.toggle('hidden', !snowEnabled);
+      document.getElementById('snowToggle').classList.toggle('active', snowEnabled);
+    }
+
+    /* ================= TOUCH SWIPE SUPPORT ================= */
+    let touchStartX = null;
+    document.addEventListener('touchstart', (e) => {
+      if (e.target.closest('#mapViewport')) return;
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 65) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initialize nav state
+    goToSlide(0);
+  </script>
+</body>
+</html>
